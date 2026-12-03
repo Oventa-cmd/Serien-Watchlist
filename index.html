@@ -3,28 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Als Nächstes</title>
-<meta name="description" content="Deine Watchlist für Serien und Filme – mit Reihenfolge, Fortschritt und Empfehlungen.">
+<title>Als Nächstes → StreamTV</title>
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#07080c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Als Nächstes">
-<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://image.tmdb.org">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="styles.css">
+<!-- „Als Nächstes“ ist jetzt der Reiter „Watchlist“ in StreamTV. Die Daten liegen unverändert im
+     Watchlist-Konto (Supabase). Die alte App liegt weiter im Repository (app.js, styles.css);
+     zum Zurückholen diese Datei auf den vorherigen Stand setzen. -->
+<script>
+(function () {
+  var m = String(location.hash || '').match(/^#\/(tv|movie)\/(\d+)/);
+  var to = 'https://oventa-cmd.github.io/StreamTV/#watchlist' + (m ? '/' + m[1] + '/' + m[2] : '');
+  location.replace(to);
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080c;color:#eee;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}a{color:#fff}</style>
 </head>
 <body>
-<div id="app"></div>
-<div id="toasts" aria-live="polite"></div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
-<script src="app.js"></script>
+<p>„Als Nächstes“ ist jetzt die <b>Watchlist in StreamTV</b>.<br><a href="https://oventa-cmd.github.io/StreamTV/#watchlist">Weiter zu StreamTV</a></p>
 </body>
 </html>
